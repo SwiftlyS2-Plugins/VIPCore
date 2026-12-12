@@ -1,7 +1,7 @@
 <div align="center">
   <img src="https://pan.samyyc.dev/s/VYmMXE" />
   <h2><strong>VIP_FastReload</strong></h2>
-  <h3>Instant weapon reload for VIP players.</h3>
+  <h3>Fast weapon reload for VIP players.</h3>
 </div>
 
 <p align="center">
@@ -13,9 +13,9 @@
 
 ## Description
 
-VIP_FastReload is a VIPCore module that gives VIP players instant weapon reloads. When enabled, reloading or firing an empty weapon will immediately refill the clip to maximum capacity.
+VIP_FastReload is a VIPCore module that accelerates weapon reloads for VIP players. When reloading, the animation playback speed is increased and the reload completes smoothly within the configured duration, drawing ammunition properly from the reserve ammo.
 
-In the VIP menu the perk reads *Reloads instantly* (translation key `vip.fastreload.description`).
+In the VIP menu the perk reads *Faster weapon reload* (translation key `vip.fastreload.description`) or *Reloads in Xs* (translation key `vip.fastreload.description.seconds`).
 
 ## Installation
 
@@ -33,12 +33,17 @@ Add the fastreload feature to your `vip_groups.jsonc` file:
     "Groups": {
       "GOLD": {
         "Values": {
-          "vip.fastreload": 1  // 1 = enabled by default, 0 = disabled
+          // Custom speed and duration:
+          "vip.fastreload": {
+            "QuickReloadPlaybackRate": 2.5,
+            "QuickReloadSeconds": 0.3
+          }
         }
       },
       "SILVER": {
         "Values": {
-          "vip.fastreload": 0  // Disabled by default
+          // Simple toggle (uses default 2.0x playback rate and 0.5s duration):
+          "vip.fastreload": 1
         }
       }
     }
@@ -50,8 +55,9 @@ Add the fastreload feature to your `vip_groups.jsonc` file:
 
 | Value | Description |
 |-------|-------------|
-| `1` | Feature enabled by default (player can toggle) |
+| `1` | Feature enabled by default (uses 2.0x playback rate and 0.5s duration) |
 | `0` | Feature disabled by default (player can toggle if they have access) |
+| `{ "QuickReloadPlaybackRate": 2.0, "QuickReloadSeconds": 0.5 }` | Custom playback speed multiplier and reload completion duration in seconds |
 
 ## Building
 
